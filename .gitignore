@@ -3,3 +3,6 @@ panel/*.json
 __pycache__/
 .env
 .env.*
+
+# Guiones con análisis privado
+guiones/

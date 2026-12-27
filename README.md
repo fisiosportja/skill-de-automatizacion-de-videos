@@ -16,3 +16,8 @@ Comparación de Shorts con otros canales, usando las páginas públicas de YouTu
 - `buscar_canales.py`: busca canales de fisioterapia deportiva con Shorts que funcionan.
 - `comparar_canales.py`: vistas medianas, mejores y peores Shorts de cada canal. La lista de canales está en la variable `C`.
 - `youtube.py`: funciones comunes.
+
+## Skill `guiones-semanales`
+Está en `.claude/skills/guiones-semanales/`. Mira los resultados recientes y propone los 14 guiones de la semana, solo en texto. En Claude Code, con este repositorio abierto, escribe `/guiones-semanales` o pide "los guiones de esta semana". Necesita el conector Windsor.ai for Social Media.
+
+Los guiones se guardan en `guiones/`, que no se sube al repositorio.
