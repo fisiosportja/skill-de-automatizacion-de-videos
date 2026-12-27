@@ -1,0 +1,5 @@
+# Generado por panel/build.py
+panel/*.json
+__pycache__/
+.env
+.env.*

@@ -1,0 +1,182 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.r-page{display:grid;gap:var(--cds-gap-xl);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.r-h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-sm)}
+.r-lead{margin:0;font-size:var(--cds-font-size-body);max-width:65ch;line-height:1.5}
+.r-lead b{font-weight:var(--cds-font-weight-medium)}
+.r-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--cds-gap-lg)}
+.r-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.r-h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.r-red{display:flex;align-items:center;gap:8px}
+.r-sw{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}
+.r-big{font-family:var(--font-anthropic-serif);font-size:2.25rem;line-height:1.1;margin:var(--cds-gap-md) 0 0;font-variant-numeric:tabular-nums}
+.r-sub,.r-note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:4px 0 0;line-height:1.45}
+.r-list{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:var(--cds-gap-md) 0 0;font-size:var(--cds-font-size-body)}
+.r-list dt{color:var(--color-fg-muted)}
+.r-list dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.r-legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:var(--cds-font-size-caption);margin-top:var(--cds-gap-sm)}
+.r-legend span{display:inline-flex;align-items:center;gap:6px}
+.r-chart{position:relative;min-height:270px;margin-top:var(--cds-gap-md)}
+.r-chart svg{display:block;width:100%}
+.r-chart .r-axis text{fill:var(--cds-text-secondary);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-caption)}
+.r-chart .r-axis path{display:none}
+.r-chart .r-grid line{stroke:var(--cds-chart-grid)}
+.r-tip{position:absolute;top:0;left:0;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:var(--cds-font-size-caption);white-space:nowrap}
+.r-tip div{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.r-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--cds-gap-sm)}
+.r-scroll{overflow-x:auto;margin-top:var(--cds-gap-md)}
+.r-table{width:100%;min-width:620px;border-collapse:collapse;font-size:var(--cds-font-size-body)}
+.r-table th{text-align:left;font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);padding:6px 10px 6px 0;border-bottom:1px solid var(--color-border-line)}
+.r-table td{padding:8px 10px 8px 0;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.r-table .r-n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.r-table a{color:inherit}
+</style>
+<div class="r-page">
+<header>
+<h1 class="r-h1" id="titulo">Panel de mis redes</h1>
+<p class="r-lead">Tus videos sumaron <b data-draw="total" data-source="resumen" data-field="vistas" data-row="0">—</b> vistas en los últimos 28 días. La red que más aporta es <b data-draw="lider" data-source="resumen" data-field="lider" data-row="0">—</b>. Tu video más visto es «<b data-draw="mejor" data-source="videos" data-field="titulo" data-row="0">—</b>», en <span data-draw="mejorred" data-source="videos" data-field="red" data-row="0">—</span>.</p>
+</header>
+<section class="r-cards" aria-label="Resumen por red">
+@@CARDS@@
+</section>
+<section class="r-card" id="vistas-dia" data-embeddable>
+<h2 class="r-h2">Vistas por día</h2>
+<p class="r-note">Últimos 28 días. Cada red publica sus datos con 1 o 2 días de retraso.</p>
+<div class="r-legend"><span><i class="r-sw" data-i="0"></i>TikTok</span><span><i class="r-sw" data-i="1"></i>Facebook</span><span><i class="r-sw" data-i="2"></i>YouTube</span></div>
+<div class="r-chart" data-draw="grafico" data-source="tt_dia fb_dia yt_dia"></div>
+</section>
+<section class="r-card" id="mejores-videos" data-embeddable>
+<div class="r-bar"><h2 class="r-h2">Videos más vistos</h2>
+<select class="dash-select r-filtro" aria-label="Elegir red"><option value="">Todas las redes</option><option>TikTok</option><option>Facebook</option><option>YouTube</option></select></div>
+<div class="r-scroll"><table class="r-table" data-source="videos" data-row-key="clave">
+<thead><tr><th data-field="titulo">Video</th><th data-field="red">Red</th><th data-field="fecha">Publicado</th><th class="r-n" data-field="vistas">Vistas</th><th class="r-n" data-field="segundos">Segundos vistos</th><th class="r-n" data-field="megusta">Me gusta</th><th class="r-n" data-field="seguidores">Seguidores ganados</th></tr></thead>
+<tbody data-draw="filas"></tbody></table></div>
+<p class="r-note">Hasta 15 videos. «Segundos vistos» es la media por reproducción. Facebook cuenta aquí todas las reproducciones del Reel; en las vistas por día solo cuenta las de 3 segundos o más, por eso no coinciden.</p>
+</section>
+</div>
+<script>
+const leer = {description: 'Toma las filas de la respuesta de Windsor y espera si aún se está preparando.', fn: async ({answer, call, args}) => {
+  let a = answer;
+  for (let i = 0; i < 3 && a && a.status === 'pending'; i++) a = await call('get_data', args, {poll: true});
+  if (a && a.error) throw new Error(typeof a.error === 'string' ? a.error : a.error.message);
+  if (!a || !Array.isArray(a.data)) throw new Error('Windsor todavía no ha devuelto los datos.');
+  return a.data;
+}};
+['tt_dia', 'tt_videos', 'fb_dia', 'fb_reels', 'yt_dia', 'yt_subs', 'yt_canal', 'yt_videos'].forEach((id) => dash.loader(id, leer));
+
+dash.calc('res_tt', {title: 'Resumen de TikTok', description: 'Totales de 28 días. Quita el día de hoy, que TikTok aún no ha contado.', inputs: ['tt_dia'], fn: (dias) => {
+  const n = (v) => Number(v) || 0, sum = (xs, f) => xs.reduce((t, r) => t + f(r), 0);
+  const d = dias.filter((r) => !n(r.videos_count)).sort((a, b) => a.date < b.date ? -1 : 1);
+  if (!d.length) return [];
+  return [{red: 'TikTok', seguidores: n(d[d.length - 1].total_followers_count), cambio: n(d[d.length - 1].total_followers_count) - n(d[0].total_followers_count),
+    vistas: sum(d, (r) => n(r.video_views)), vistas7: sum(d.slice(-7), (r) => n(r.video_views)), vistas7antes: sum(d.slice(-14, -7), (r) => n(r.video_views)),
+    interacciones: sum(d, (r) => n(r.likes) + n(r.comments) + n(r.shares)), hasta: d[d.length - 1].date}];
+}});
+dash.calc('res_fb', {title: 'Resumen de Facebook', description: 'Totales de 28 días de la página.', inputs: ['fb_dia'], fn: (dias) => {
+  const n = (v) => Number(v) || 0, sum = (xs, k) => xs.reduce((t, r) => t + n(r[k]), 0);
+  const d = dias.slice().sort((a, b) => a.date < b.date ? -1 : 1);
+  if (!d.length) return [];
+  return [{red: 'Facebook', seguidores: n(d[d.length - 1].page_follows_daily), cambio: n(d[d.length - 1].page_follows_daily) - n(d[0].page_follows_daily),
+    vistas: sum(d, 'page_video_views'), vistas7: sum(d.slice(-7), 'page_video_views'), vistas7antes: sum(d.slice(-14, -7), 'page_video_views'),
+    interacciones: sum(d, 'page_post_engagements'), hasta: d[d.length - 1].date}];
+}});
+dash.calc('res_yt', {title: 'Resumen de YouTube', description: 'Totales de 28 días. El cambio es suscriptores ganados menos perdidos.', inputs: ['yt_dia', 'yt_subs', 'yt_canal'], fn: (dias, subs, canal) => {
+  const n = (v) => Number(v) || 0, sum = (xs, f) => xs.reduce((t, r) => t + f(r), 0);
+  const d = dias.slice().sort((a, b) => a.date < b.date ? -1 : 1);
+  if (!d.length || !canal.length) return [];
+  return [{red: 'YouTube', seguidores: n(canal[0].subscriber_count), cambio: sum(subs, (r) => n(r.subscribers_gained_channel) - n(r.subscribers_lost_channel)),
+    vistas: sum(d, (r) => n(r.views)), vistas7: sum(d.slice(-7), (r) => n(r.views)), vistas7antes: sum(d.slice(-14, -7), (r) => n(r.views)),
+    interacciones: sum(d, (r) => n(r.likes) + n(r.comments) + n(r.shares)), hasta: d[d.length - 1].date}];
+}});
+dash.calc('resumen', {title: 'Total de las tres redes', description: 'Suma de vistas y red con más vistas.', inputs: ['res_tt', 'res_fb', 'res_yt'], fn: (tt, fb, yt) => {
+  const r = [...(tt || []), ...(fb || []), ...(yt || [])];
+  if (!r.length) return [];
+  return [{vistas: r.reduce((t, x) => t + x.vistas, 0), lider: r.slice().sort((a, b) => b.vistas - a.vistas)[0].red}];
+}});
+dash.calc('videos', {title: 'Videos de las tres redes', description: 'Une los videos de cada red, ordenados por vistas. Quita los hashtags del título.', inputs: ['tt_videos', 'fb_reels', 'yt_videos'], fn: (tt, fb, yt) => {
+  const n = (v) => Number(v) || 0, limpio = (s) => String(s || 'Sin título').replace(/\|?\s*Voz: elevenlabs\.io/g, '').replace(/#\S+/g, '').replace(/\s+/g, ' ').trim();
+  const seg = (v) => Math.round(v * 10) / 10;
+  return [
+    ...tt.map((r) => ({clave: 'tt-' + r.video_id, titulo: limpio(r.video_caption), red: 'TikTok', fecha: String(r.video_create_datetime).slice(0, 10), vistas: n(r.video_views_count), segundos: seg(n(r.video_average_time_watched)), megusta: n(r.video_likes), seguidores: n(r.video_new_followers), enlace: r.video_share_url})),
+    ...fb.map((r) => ({clave: 'fb-' + String(r.reels_permalink_url).replace(/\D/g, ''), titulo: limpio(r.reels_description), red: 'Facebook', fecha: String(r.date).slice(0, 10), vistas: n(r.fb_reels_total_plays), segundos: seg(n(r.post_video_avg_time_watched) / 1000), megusta: n(r.post_video_total_reactions), seguidores: n(r.post_video_followers), enlace: r.reels_permalink_url})),
+    ...yt.map((r) => ({clave: 'yt-' + r.video, titulo: limpio(r.video_title), red: 'YouTube', fecha: String(r.published_at).slice(0, 10), vistas: n(r.views), segundos: seg(n(r.average_view_duration)), megusta: n(r.likes), seguidores: n(r.subscribers_gained), enlace: 'https://www.youtube.com/shorts/' + r.video}))
+  ].sort((a, b) => b.vistas - a.vistas);
+}});
+
+const num = (v) => Number(v).toLocaleString('es-ES', {useGrouping: 'always', maximumFractionDigits: 1});
+const mes = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const dia = (s) => Number(s.slice(8, 10)) + ' ' + mes[Number(s.slice(5, 7)) - 1];
+const REDES = [['TikTok', 'tt_dia', 'video_views'], ['Facebook', 'fb_dia', 'page_video_views'], ['YouTube', 'yt_dia', 'views']];
+const color = (i) => dash.colors[i];
+document.querySelectorAll('.r-sw').forEach((e) => { e.style.background = color(Number(e.dataset.i)); });
+
+const primera = (id) => { const g = dash.data(id); return g.status === 'ok' && g.data.length ? g.data[0] : null; };
+const pon = (nombre, fn) => dash.draw(nombre, (el) => { const r = primera(el.dataset.source); el.textContent = r ? fn(r, el) : '—'; });
+pon('kpi', (r, el) => num(r[el.dataset.field]));
+pon('cambio', (r) => (r.cambio > 0 ? '+' : r.cambio < 0 ? '−' : '') + num(Math.abs(r.cambio)));
+pon('hasta', (r) => dia(r.hasta));
+pon('total', (r) => num(r.vistas));
+pon('lider', (r) => r.lider);
+pon('mejor', (r) => r.titulo.length > 70 ? r.titulo.slice(0, 68).trim() + '…' : r.titulo);
+pon('mejorred', (r) => r.red);
+
+dash.draw('grafico', (el) => {
+  const gs = REDES.map((r) => dash.data(r[1]));
+  el.classList.toggle('dash-skeleton', gs.every((g) => g.status === 'loading'));
+  const fallos = REDES.filter((r, i) => gs[i].status === 'error').map((r) => r[0]);
+  const series = REDES.map(([red, id, campo], i) => ({red, i, pts: gs[i].status === 'ok' ? gs[i].data.filter((r) => !Number(r.videos_count)).map((r) => ({f: String(r.date).slice(0, 10), v: Number(r[campo]) || 0})).sort((a, b) => a.f < b.f ? -1 : 1) : []})).filter((s) => s.pts.length);
+  el.replaceChildren();
+  if (fallos.length) { const p = document.createElement('p'); p.className = 'r-note'; p.textContent = 'No se han podido cargar los datos de ' + fallos.join(' y ') + '.'; el.append(p); }
+  if (!series.length) return;
+  const fechas = [...new Set(series.flatMap((s) => s.pts.map((p) => p.f)))].sort();
+  const W = el.clientWidth, H = 260, max = d3.max(series, (s) => d3.max(s.pts, (p) => p.v)) || 1;
+  const y = d3.scaleLinear([0, max], [H - 26, 10]).nice(5);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Vistas por día de ' + series.map((s) => s.red + ' (máximo ' + num(d3.max(s.pts, (p) => p.v)) + ')').join(', '));
+  const ejeY = svg.append('g').attr('class', 'r-axis');
+  let mw = 0;
+  y.ticks(5).forEach((t) => { const x = ejeY.append('text').attr('y', y(t)).attr('dy', '0.32em').text(num(t)); mw = Math.max(mw, x.node().getComputedTextLength()); });
+  const L = Math.ceil(mw) + 10, x = d3.scalePoint(fechas, [L + 14, W - 22]);
+  svg.append('g').attr('class', 'r-grid').selectAll('line').data(y.ticks(5)).join('line').attr('x1', L).attr('x2', W).attr('y1', y).attr('y2', y);
+  const paso = Math.max(1, Math.ceil(fechas.length / Math.max(2, Math.floor((W - L) / 70))));
+  svg.append('g').attr('class', 'r-axis').selectAll('text').data(fechas.filter((f, i) => (fechas.length - 1 - i) % paso === 0)).join('text').attr('x', (f) => x(f)).attr('y', H - 6).attr('text-anchor', 'middle').text(dia);
+  const guia = svg.append('line').attr('y1', 10).attr('y2', H - 26).style('stroke', 'var(--cds-chart-reference)').style('display', 'none');
+  series.forEach((s) => {
+    svg.append('path').datum(s.pts).attr('d', d3.line((p) => x(p.f), (p) => y(p.v))).style('fill', 'none').style('stroke', color(s.i)).style('stroke-width', 2).style('stroke-linejoin', 'round');
+    const u = s.pts[s.pts.length - 1];
+    svg.append('circle').attr('cx', x(u.f)).attr('cy', y(u.v)).attr('r', 4).style('fill', color(s.i)).style('stroke', 'var(--color-panel)').style('stroke-width', 2);
+  });
+  const tip = document.createElement('div'); tip.className = 'r-tip'; tip.hidden = true; el.append(tip);
+  const mover = (ev) => {
+    const px = d3.pointer(ev, svg.node())[0], f = d3.least(fechas, (q) => Math.abs(x(q) - px));
+    guia.style('display', null).attr('x1', x(f)).attr('x2', x(f));
+    const cab = document.createElement('b'); cab.textContent = dia(f);
+    tip.replaceChildren(cab, ...series.map((s) => { const p = s.pts.find((q) => q.f === f), d = document.createElement('div'), c = document.createElement('i'); c.className = 'r-sw'; c.style.background = color(s.i); d.append(c, s.red + ': ' + (p ? num(p.v) : 'sin datos aún')); return d; }));
+    tip.hidden = false;
+    const w = tip.offsetWidth, izq = x(f) + 12 + w > W ? x(f) - 12 - w : x(f) + 12;
+    tip.style.left = Math.max(0, Math.min(izq, W - w)) + 'px';
+  };
+  const fuera = () => { tip.hidden = true; guia.style('display', 'none'); };
+  svg.on('pointermove', mover).on('pointerdown', mover).on('pointerleave', fuera);
+});
+
+let red = '';
+document.querySelectorAll('.r-filtro').forEach((s) => s.addEventListener('change', () => { red = s.value; dash.draw('filas'); }));
+dash.draw('filas', (el) => {
+  const g = dash.data('videos');
+  const aviso = (t) => { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 7; td.textContent = t; tr.append(td); el.replaceChildren(tr); };
+  if (g.status !== 'ok') return aviso(g.status === 'loading' ? 'Cargando videos…' : g.status === 'error' ? 'No se han podido cargar los videos.' : '—');
+  const filas = g.data.filter((r) => !red || r.red === red).slice(0, 15);
+  if (!filas.length) return aviso('No hay videos en estos 28 días.');
+  el.replaceChildren(...filas.map((r) => {
+    const tr = document.createElement('tr'); tr.dataset.key = r.clave;
+    const td = (t, c) => { const e = document.createElement('td'); if (c) e.className = c; e.textContent = t; tr.append(e); return e; };
+    const corto = r.titulo.length > 90 ? r.titulo.slice(0, 88).trim() + '…' : r.titulo;
+    const c = td('');
+    if (/^https:\/\//.test(r.enlace || '')) { const a = document.createElement('a'); a.href = r.enlace; a.target = '_blank'; a.rel = 'noopener'; a.textContent = corto; c.append(a); } else c.textContent = corto;
+    td(r.red); td(dia(r.fecha), 'r-n').style.textAlign = 'left';
+    td(num(r.vistas), 'r-n'); td(num(r.segundos), 'r-n'); td(num(r.megusta), 'r-n'); td(num(r.seguidores), 'r-n');
+    return tr;
+  }));
+});
+</script>
